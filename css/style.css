@@ -1,0 +1,1734 @@
+/* ==========================================================================
+   1. 全域初始化與 CSS 變數設定
+   ========================================================================== */
+:root {
+    /* 核心色彩 (取材自 Logo 靈感) */
+    --color-primary: #E96928;     /* 太陽橘：用於核心 CTA 按钮、強調標題 */
+    --color-primary-hover: #D25514; /* 太陽橘 Hover 變暗色 */
+    --color-dark: #4A4A4A;        /* Logo線條深灰：網頁主文字、專業內斂感 */
+    --color-light-bg: #FFFDF9;    /* 暖米白：大面積療癒背景，避開冰冷純白 */
+    --color-pure-white: #FFFFFF;  /* 純白：用於卡片背景、導覽列背景 */
+    --color-gray-muted: #7E7E7E;  /* 輔助灰：用於副標題、說明字 */
+    --color-border: #EBEBEB;      /* 細緻邊框線 */
+
+    /* 字體設定 */
+    --font-base: 'Noto Sans TC', sans-serif;
+    
+    /* 圓角設計語彙 (圓潤、無銳利感，傳遞親和力) */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 30px; /* 用於高親和力的圓角按鈕 */
+
+    /* 全域過渡動畫效果 */
+    --transition-smooth: all 0.3s ease;
+}
+
+/* 基礎重設 (Reset) */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* 點擊導覽列時，平滑滾動到對應區塊 */
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--color-light-bg);
+    color: var(--color-dark);
+    line-height: 1.7; /* 保持舒適的閱讀行高 */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 常用版面容器 (Container) */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================================================================
+   2. 導覽列樣式 (Navbar)
+   ========================================================================== */
+.navbar {
+    background-color: var(--color-pure-white);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 12px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    height: 48px; /* 寬高依據 Logo 比例彈性調整 */
+    width: auto;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.brand-en {
+    font-size: 0.8rem;
+    color: var(--color-gray-muted);
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-menu a {
+    font-weight: 500;
+    color: var(--color-dark);
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary);
+}
+
+/* 導覽列右側突出的 CTA 按鈕 */
+.nav-cta {
+    background-color: var(--color-primary);
+    color: var(--color-pure-white) !important;
+    padding: 8px 20px;
+    border-radius: var(--radius-lg);
+    font-weight: 700 !important;
+}
+
+.nav-cta:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. Hero Section 主視覺樣式
+   ========================================================================== */
+.hero-section {
+    padding: 80px 0;
+    min-height: calc(100vh - 73px); /* 扣除導覽列高度，讓視覺近乎滿版 */
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-tag {
+    display: inline-block;
+    background-color: rgba(233, 105, 40, 0.1); /* 淺橘色背景 */
+    color: var(--color-primary);
+    padding: 6px 16px;
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-gray-muted);
+    margin-bottom: 40px;
+    max-width: 540px;
+}
+
+/* 按鈕基礎與通用樣式 */
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-pure-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 105, 40, 0.2);
+}
+
+.btn-secondary {
+    background-color: var(--color-pure-white);
+    color: var(--color-dark);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: #FDFDFD;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* 右側 Banner 預留圖樣 */
+.hero-image-slot {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 450px;
+    background-color: #F3EFE9;
+    border: 2px dashed #D1C9BC;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-gray-muted);
+    font-weight: 500;
+}
+/* ==========================================================================
+   4. About Section 樣式 (關於我們與品牌特色)
+   ========================================================================== */
+.about-section {
+    padding: 100px 0;
+    background-color: var(--color-light-bg);
+}
+
+/* 常用小標籤（全域通用） */
+.section-tag {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+/* 區塊大標題（全域通用） */
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+}
+
+/* 品牌故事網格排版 */
+.about-story-grid {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    margin-bottom: 100px;
+}
+
+.about-image-slot, .about-text-content {
+    flex: 1;
+}
+
+.story-p {
+    font-size: 1.05rem;
+    color: var(--color-dark);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.story-p:last-child {
+    margin-bottom: 0;
+}
+
+/* 品牌故事圖片預留位置 */
+.image-placeholder-story {
+    width: 100%;
+    height: 380px;
+    background-color: #F3EFE9;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-gray-muted);
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+}
+
+/* 四大特色標頭 */
+.about-features-container {
+    border-top: 1px solid var(--color-border);
+    padding-top: 80px;
+}
+
+.features-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.features-subtitle-main {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 8px;
+}
+
+.features-desc {
+    color: var(--color-gray-muted);
+    font-size: 1rem;
+}
+
+/* 四大特色卡片網格 (Grid) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 平分四欄 */
+    gap: 24px;
+}
+
+/* 特色卡片主體 */
+.feature-card {
+    background-color: var(--color-pure-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* 滑鼠懸停卡片時的療癒動態效果 */
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(233, 105, 40, 0.08);
+    border-color: rgba(233, 105, 40, 0.3);
+}
+
+/* Icon 容器 */
+.feature-icon-wrapper {
+    width: 54px;
+    height: 54px;
+    background-color: rgba(233, 105, 40, 0.08); /* 淡淡的太陽橘底圈 */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: var(--transition-smooth);
+}
+
+.feature-card:hover .feature-icon-wrapper {
+    background-color: var(--color-primary); /* 懸停時 Icon 圓圈變滿版橘色 */
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: var(--transition-smooth);
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1);
+}
+
+/* 卡片內文 */
+.feature-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 12px;
+}
+
+.feature-card-text {
+    font-size: 0.95rem;
+    color: var(--color-gray-muted);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   [RWD 響應式基礎：針對 Step 1 & 2 的排版進行手機端優化]
+   ========================================================================== */
+@media (max-width: 992px) {
+    /* 當螢幕小於 992px 時，四欄卡片改為兩欄兩排 */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-container, .about-story-grid {
+        flex-direction: column; /* 左右排版改為上下排版 */
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .about-text-content {
+        order: 1; /* 讓文字在手機版排在上面 */
+    }
+    .about-image-slot {
+        order: 2; /* 圖片排在下面 */
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    /* 當螢幕小於 576px (手機直式) 時，卡片改為單欄滿版 */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+/* ==========================================================================
+   5. Services Section 樣式 (醫療服務區塊)
+   ========================================================================== */
+.services-section {
+    padding: 100px 0;
+    /* 改用純白背景，與 About 區塊的暖米白做出輕微的「層次交替感」 */
+    background-color: var(--color-pure-white); 
+}
+
+.services-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.services-subtitle-main {
+    color: var(--color-gray-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 8px auto 0 auto;
+}
+
+/* 服務卡片網格 (四欄) */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* 服務卡片主體 */
+.service-card {
+    background-color: var(--color-light-bg); /* 卡片用暖米白，與純白底色對比 */
+    padding: 40px 30px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 懸停動態：產生精緻的亮橘色微光暈陰影 */
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+    box-shadow: 0 15px 35px rgba(233, 105, 40, 0.06);
+}
+
+/* 服務 Icon 盒子：帶有圓潤邊角的小正方形 */
+.service-icon-box {
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-pure-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.75rem;
+    margin-bottom: 24px;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.01);
+}
+
+.service-card:hover .service-icon-box {
+    background-color: var(--color-primary);
+    color: var(--color-pure-white);
+    border-color: var(--color-primary);
+    transform: rotate(5deg); /* 微微轉動增加一點點活潑的療癒感 */
+}
+
+/* 卡片字體 */
+.service-card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 16px;
+}
+
+.service-card-text {
+    font-size: 0.95rem;
+    color: var(--color-gray-muted);
+    line-height: 1.65;
+    text-align: justify;
+}
+
+/* 底部引導 CTA */
+.services-bottom-cta {
+    text-align: center;
+    background-color: var(--color-light-bg);
+    padding: 30px 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-notice-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-dark);
+}
+
+/* ==========================================================================
+   [RWD 響應式追加：針對 Step 3 的排版優化]
+   ========================================================================== */
+@media (max-width: 1200px) {
+    /* 螢幕稍小時（如平板電腦），四欄改為兩欄 */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 螢幕更小時，底部橫向 CTA 改為上下堆疊 */
+    .services-bottom-cta {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 16px;
+    }
+    
+    .cta-notice-text {
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    /* 手機直式，卡片改為單欄滿版 */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-card {
+        padding: 30px 20px;
+    }
+}
+/* ==========================================================================
+   6. Info Section 樣式 (就診與交通資訊區塊)
+   ========================================================================== */
+.info-section {
+    padding: 100px 0;
+    background-color: var(--color-light-bg); /* 切換回暖米白底色 */
+}
+
+.info-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.info-subtitle-main {
+    color: var(--color-gray-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 8px auto 0 auto;
+}
+
+/* 左右兩欄網格 */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* 讓時間表稍微寬一點點，排版更優雅 */
+    gap: 32px;
+}
+
+/* 基礎資訊卡片 */
+.info-card {
+    background-color: var(--color-pure-white);
+    padding: 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.info-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- 門診時間表 (Table) 樣式 --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* 在極小手機螢幕上允許橫向滾動，防止表格爆開 */
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.schedule-table th, 
+.schedule-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.schedule-table th {
+    background-color: rgba(233, 105, 40, 0.05); /* 淡淡的太陽橘標頭背景 */
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* 門診時間的第一欄 (時段欄) 左對齊 */
+.time-col {
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--color-dark);
+}
+
+/* 點點（營業）的視覺強化 */
+.schedule-table td:not(.time-col):not(.rest-day) {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* 休診日的柔和灰色 */
+.rest-day {
+    color: #C0C0C0;
+    font-size: 0.9rem;
+}
+
+.schedule-note {
+    font-size: 0.85rem;
+    color: var(--color-gray-muted);
+    margin-top: 16px;
+}
+
+/* --- 聯絡資訊列表樣式 --- */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.contact-icon {
+    font-size: 1.25rem;
+    background-color: #F7F7F7;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.contact-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-label {
+    font-size: 0.85rem;
+    color: var(--color-gray-muted);
+    font-weight: 500;
+}
+
+.contact-link {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    margin-top: 2px;
+}
+
+.contact-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* 強化電話按鈕，讓飼主在緊急時一眼看到 */
+.phone-highlight {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* 地圖預留區塊 */
+.map-placeholder-slot {
+    width: 100%;
+}
+
+.map-embed-placeholder {
+    width: 100%;
+    height: 180px;
+    background-color: #F3EFE9;
+    border-radius: var(--radius-sm);
+    border: 1px dashed #D1C9BC;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-gray-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   [RWD 響應式追加：針對 Step 4 的排版優化]
+   ========================================================================== */
+@media (max-width: 992px) {
+    /* 螢幕小於 992px 時，時間表與交通資訊改為上下排版，各自滿版 */
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .info-card {
+        padding: 30px 20px;
+    }
+}
+/* ==========================================================================
+   7. FAQ & Contact Section 樣式
+   ========================================================================== */
+.faq-contact-section {
+    padding: 100px 0;
+    background-color: var(--color-pure-white); /* 使用純白底色區隔上方的米白 */
+}
+
+.faq-contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr; /* 左側 FAQ 稍寬，右側表單精緻 */
+    gap: 64px;
+    align-items: start;
+}
+
+/* --- FAQ 手風琴原生樣式 --- */
+.faq-accordion {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item {
+    background-color: var(--color-light-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+/* 展開狀態的細緻邊框變化 */
+.faq-item[open] {
+    border-color: rgba(233, 105, 40, 0.4);
+    box-shadow: 0 4px 15px rgba(233, 105, 40, 0.04);
+}
+
+/* 大標題（問題點擊區） */
+.faq-question {
+    padding: 20px 24px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    cursor: pointer;
+    list-style: none; /* 隱藏原生醜陋的三角形 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+/* 自訂手風琴右側箭頭符號 */
+.faq-question::after {
+    content: '＋';
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    transition: var(--transition-smooth);
+    font-weight: 400;
+}
+
+.faq-item[open] .faq-question::after {
+    content: '－';
+    transform: rotate(180deg);
+}
+
+.faq-question:hover {
+    color: var(--color-primary);
+}
+
+/* 內文（回答區） */
+.faq-answer {
+    padding: 0 24px 20px 24px;
+    font-size: 0.95rem;
+    color: var(--color-gray-muted);
+    line-height: 1.65;
+    border-top: 1px solid transparent;
+}
+
+.faq-item[open] .faq-answer {
+    border-top: 1px solid var(--color-border);
+    padding-top: 16px;
+}
+
+/* --- 聯絡表單卡片樣式 --- */
+.form-card {
+    background-color: var(--color-light-bg);
+    padding: 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.form-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 8px;
+}
+
+.form-desc {
+    font-size: 0.9rem;
+    color: var(--color-gray-muted);
+    margin-bottom: 24px;
+}
+
+.static-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-base);
+    color: var(--color-dark);
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    background-color: var(--color-pure-white);
+}
+
+/* 輸入框聚焦(Focus)時的陽光橘發光效果，UI 細節滿分 */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(233, 105, 40, 0.15);
+}
+
+.btn-full {
+    width: 100%;
+    border: none;
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+/* ==========================================================================
+   8. Footer 頁尾樣式
+   ========================================================================== */
+.main-footer {
+    background-color: var(--color-dark); /* 使用網頁深灰做底層，沉穩專業 */
+    color: rgba(255, 255, 255, 0.8);
+    padding: 60px 0 0 0;
+    font-size: 0.95rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr;
+    gap: 48px;
+    padding-bottom: 40px;
+}
+
+.footer-brand .footer-logo-text {
+    color: var(--color-pure-white);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.footer-slogan {
+    line-height: 1.6;
+    font-size: 0.9rem;
+    max-width: 280px;
+}
+
+.footer-title {
+    color: var(--color-pure-white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    padding-left: 4px; /* 懸停時往右微滑的效果 */
+}
+
+.footer-contact p {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+/* Footer 最底部版權宣告 */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 24px 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-bottom-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ==========================================================================
+   [RWD 響應式追加：針對 Step 5 的排版優化]
+   ========================================================================== */
+@media (max-width: 992px) {
+    .faq-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 576px) {
+    .form-card {
+        padding: 30px 20px;
+    }
+    
+    .footer-bottom-flex {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+/* ==========================================================================
+   🌟 補強樣式：LINE 導流與班表優化
+   ========================================================================== */
+
+/* LINE 品牌綠色（用於特定按鈕與卡片強調，創造極佳的高信任轉換） */
+.btn-line {
+    background-color: #06C755 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(6, 199, 85, 0.15) !important;
+}
+
+.btn-line:hover {
+    background-color: #05B34B !important;
+    box-shadow: 0 6px 20px rgba(6, 199, 85, 0.3) !important;
+}
+
+.btn-line-large {
+    background-color: #06C755 !important;
+    color: #ffffff !important;
+    font-size: 1.05rem;
+    padding: 16px 24px;
+}
+
+/* LINE QR Code 排版外圈 */
+.line-qr-wrapper {
+    background-color: var(--color-pure-white);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    width: 220px;
+    height: 220px;
+    margin: 24px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.line-qr-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.line-action-box {
+    text-align: center;
+}
+
+.line-id-badge {
+    display: inline-block;
+    margin-top: 12px;
+    background-color: rgba(6, 199, 85, 0.08);
+    color: #05B34B;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* 週末無休息時段的高亮設計（強化醫院強大優勢！） */
+.weekend-highlight {
+    background-color: rgba(239, 105, 40, 0.03);
+    color: var(--color-primary);
+    vertical-align: middle;
+}
+
+.weekend-highlight strong {
+    font-size: 1.15rem;
+    color: var(--color-primary);
+}
+/* ==========================================================================
+   9. Blog Section 樣式 (衛教部落格區塊)
+   ========================================================================== */
+.blog-section {
+    padding: 100px 0;
+    background-color: var(--color-light-bg); /* 與上方的純白 Service 做出層次切換 */
+}
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.blog-subtitle-main {
+    color: var(--color-gray-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 8px auto 0 auto;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.blog-card {
+    background-color: var(--color-pure-white);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+    transition: var(--transition-smooth);
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.05);
+}
+
+.blog-img-box {
+    position: relative;
+    width: 100%;
+}
+
+.image-placeholder-blog {
+    width: 100%;
+    height: 200px;
+    background-color: #F3EFE9;
+    color: var(--color-gray-muted);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* 分類標籤樣式 */
+.blog-category {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background-color: var(--color-primary);
+    color: var(--color-pure-white);
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+}
+
+.blog-card-content {
+    padding: 24px;
+}
+
+.blog-date {
+    font-size: 0.85rem;
+    color: var(--color-gray-muted);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.blog-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-dark);
+    margin-bottom: 12px;
+}
+
+.blog-card-title a:hover {
+    color: var(--color-primary);
+}
+
+.blog-card-desc {
+    font-size: 0.9rem;
+    color: var(--color-gray-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+.blog-more-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.blog-more-link:hover {
+    letter-spacing: 0.5px;
+}
+
+.blog-bottom-action {
+    text-align: center;
+}
+
+/* ==========================================================================
+   📱 漢堡按鈕 RWD 與動畫基礎樣式
+   ========================================================================== */
+.menu-toggle {
+    display: none; /* 電腦版隱藏 */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.menu-toggle .bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-dark);
+    border-radius: 2px;
+    transition: var(--transition-smooth);
+}
+
+/* 響應式優化追加 */
+@media (max-width: 992px) {
+    .blog-grid {
+        grid-template-columns: 1fr; /* 手機版部落格單欄排版 */
+        gap: 24px;
+    }
+
+    /* 顯示漢堡按鈕 */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* 手機版導覽選單強制收合與彈出樣式 */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%; /* 預設躲在螢幕右側外 */
+        width: 70%;
+        height: 100vh;
+        background-color: var(--color-pure-white);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transition: var(--transition-smooth);
+        z-index: 1050;
+    }
+
+    /* 當 JS 觸發 active 樣式時，選單滑入螢幕 */
+    .nav-menu.active {
+        right: 0;
+    }
+
+    /* 漢堡按鈕轉變為「X」變形動畫 */
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+        background-color: var(--color-primary);
+    }
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+        background-color: var(--color-primary);
+    }
+}
+/* ==========================================================================
+   📸 圖片與地圖視覺優化效果 (防變形與優雅圓角)
+   ========================================================================== */
+
+/* 全站響應式圖片基礎 */
+.web-responsive-img {
+    width: 100%;
+    max-width: 100%;
+    height: 420px;       /* 固定理想高度 */
+    object-fit: cover;   /* 🌟 最重要：圖片自動等比例裁切，絕不變形 */
+    object-position: center;
+}
+
+/* 帶有高親和力的圓角環境圖 */
+.image-rounded {
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* 部落格專屬封面樣式 */
+.blog-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+/* 當滑鼠移上部落格卡片時，圖片產生微微放大的精緻動態 */
+.blog-card:hover .blog-card-img {
+    transform: scale(1.05);
+}
+
+/* 修正 Google Map 在網頁上的邊距與載入過渡 */
+iframe {
+    display: block;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+/* ==========================================================================
+   11. 衛教文章頁面專屬排版樣式 (Blog Article Page)
+   ========================================================================== */
+.article-container {
+    padding: 60px 0 100px 0;
+    background-color: var(--color-light-bg);
+}
+
+.article-wrapper {
+    max-width: 800px; /* 限制內文寬度在 800px，這是人類眼睛閱讀長文字最舒適的寬度 */
+    margin: 0 auto;
+    background-color: var(--color-pure-white);
+    padding: 50px 60px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+/* 麵包屑 */
+.article-breadcrumb {
+    font-size: 0.9rem;
+    color: var(--color-gray-muted);
+    margin-bottom: 24px;
+}
+.article-breadcrumb a:hover {
+    color: var(--color-primary);
+}
+
+/* 文章大標題 */
+.article-badge {
+    display: inline-block;
+    background-color: rgba(233, 105, 40, 0.1);
+    color: var(--color-primary);
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+}
+
+.article-main-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-dark);
+    margin-bottom: 16px;
+}
+
+.article-meta {
+    font-size: 0.9rem;
+    color: var(--color-gray-muted);
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+}
+
+/* 文章主圖 */
+.article-main-image {
+    width: 100%;
+    margin-bottom: 40px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.article-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 文章內文細節排版 */
+.article-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin: 40px 0 16px 0;
+}
+
+.article-p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+    text-align: justify;
+}
+
+/* 前導段落字體放大 */
+.lead-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.article-content ul {
+    margin-bottom: 24px;
+    padding-left: 20px;
+}
+
+.article-content li {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    list-style-type: disc;
+}
+
+/* 金句引用區塊 */
+.article-content blockquote {
+    border-left: 4px solid var(--color-primary);
+    background-color: var(--color-light-bg);
+    padding: 20px 24px;
+    margin: 32px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.quote-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.5;
+}
+
+/* 文章底部導流卡片 */
+.article-footer-cta {
+    margin-top: 60px;
+    background-color: var(--color-light-bg);
+    border: 1px dashed rgba(233, 105, 40, 0.4);
+    padding: 32px;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.cta-inner-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 8px;
+}
+
+.cta-inner-content p {
+    font-size: 0.95rem;
+    color: var(--color-gray-muted);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   [文章頁手機版 RWD 優化]
+   ========================================================================== */
+@media (max-width: 768px) {
+    .article-wrapper {
+        padding: 30px 20px;
+        border: none;
+        border-radius: 0;
+    }
+    
+    .article-main-title {
+        font-size: 1.6rem;
+    }
+    
+    .article-footer-cta {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 16px;
+    }
+}
+/* ==========================================================================
+   12. 升級版 Team Section 樣式 (頁籤切換 + 懸停滑出內文)
+   ========================================================================== */
+.team-section {
+    padding: 100px 0;
+    background-color: var(--color-pure-white);
+    border-top: 1px solid var(--color-border);
+}
+
+.team-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 頁籤按鈕樣式區 */
+.team-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.tab-btn {
+    padding: 12px 28px;
+    background-color: #F5F5F5;
+    border: 1px solid var(--color-border);
+    color: var(--color-dark);
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: var(--font-base);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.tab-btn:hover, .tab-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-pure-white);
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 15px rgba(233, 105, 40, 0.2);
+}
+
+/* 顯示與隱藏面板控制 */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out; /* 加上溫柔的淡入效果 */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 緊湊型網格 */
+.team-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 自動填滿，極具維護性 */
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* 簡約卡片本體 */
+.team-slide-card {
+    background-color: var(--color-light-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.featured-border {
+    border-color: rgba(233, 105, 40, 0.3);
+}
+
+/* 隱藏長文字的魔術外框 */
+.card-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.4s ease;
+}
+
+.mini-specialty-tag {
+    position: absolute;
+    top: 12px; right: 12px;
+    background-color: var(--color-primary);
+    color: #fff; font-size: 0.75rem; font-weight: 700;
+    padding: 3px 8px; border-radius: var(--radius-sm);
+    z-index: 10;
+}
+
+/* 🌟 精華：由下往上升起的高級 Overlay */
+.img-overlay-info {
+    position: absolute;
+    bottom: -100%; /* 預設完全躲在照片下方 */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(74, 74, 74, 0.95); /* 採用 Logo 深灰色高質感半透明底 */
+    color: rgba(255, 255, 255, 0.9);
+    padding: 24px;
+    transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* 絲滑的物理動態 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 當滑鼠移到卡片上時，照片微放大，文字優雅升起 */
+.team-slide-card:hover .slide-img {
+    transform: scale(1.05);
+}
+
+.team-slide-card:hover .img-overlay-info {
+    bottom: 0; /* 滑動到頂部覆蓋照片 */
+}
+
+.overlay-title {
+    color: var(--color-primary); /* 用太陽橘點綴小標題 */
+    font-size: 1rem; font-weight: 700; margin-bottom: 8px;
+}
+
+.overlay-text {
+    font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px;
+}
+
+.overlay-desc {
+    font-size: 0.85rem; line-height: 1.6; text-align: justify;
+}
+
+/* 卡片下方常駐的基礎名字與專長 */
+.card-base-info {
+    padding: 20px 16px;
+    text-align: center;
+}
+
+.base-name {
+    font-size: 1.2rem; font-weight: 700; color: var(--color-dark); margin-bottom: 6px;
+}
+
+.base-title {
+    font-size: 0.85rem; font-weight: 400; color: var(--color-gray-muted); margin-left: 4px;
+}
+
+.base-specialty {
+    font-size: 0.85rem; color: var(--color-gray-muted); line-height: 1.4;
+}
+
+/* Footer 社群按鈕美化 */
+.footer-social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.social-icon-link {
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: #fff !important;
+    display: inline-block;
+}
+
+.social-icon-link:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   13. 班表雙切換與真實圖片顯示樣式
+   ========================================================================== */
+.schedule-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.schedule-card-header .info-card-title {
+    margin-bottom: 0; /* 覆蓋原本的下邊距 */
+}
+
+/* 切換小按鈕外圈 */
+.schedule-switch-tabs {
+    background-color: #F5F5F5;
+    padding: 4px;
+    border-radius: var(--radius-lg);
+    display: flex;
+}
+
+.switch-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: var(--font-base);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    color: var(--color-gray-muted);
+    transition: var(--transition-smooth);
+}
+
+.switch-btn.active {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+
+/* 面板隱藏與顯示 */
+.schedule-view-panel {
+    display: none;
+}
+
+.schedule-view-panel.active {
+    display: block;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* 真實班表圖片容器 */
+.real-schedule-img-wrap {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+}
+
+.real-schedule-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain; /* 確保整張表格圖片完好無損地呈現 */
+}

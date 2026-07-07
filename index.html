@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太陽動物醫院 Hido Animal Hospital｜林口動物醫院推薦、專業犬貓醫療與溫暖照護</title>
+    <meta name="description" content="新北林口太陽動物醫院（Hido）提供專業犬貓門診、一般手術、精準健康檢查與預防醫學。我們秉持太陽般的熱情與溫暖，重視飼主溝通與毛孩福祉，打造值得信賴的友善醫療環境。歡迎來電預約。">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- [導覽列 Navbar - 增加漢堡選單按鈕] -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo-area">
+                <img src="images/logo.png" alt="太陽動物醫院 Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="brand-name">太陽動物醫院</span>
+                    <span class="brand-en">Hido Animal Hospital</span>
+                </div>
+            </a>
+            
+            <!-- 手機版漢堡按鈕 -->
+            <button class="menu-toggle" id="mobile-menu-btn" aria-label="切換選單">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu-list">
+                <li><a href="#about">關於太陽</a></li>
+                <li><a href="#team">醫療團隊</a></li>
+                <li><a href="#services">醫療服務</a></li>
+                <li><a href="#blog">衛教部落格</a></li> 
+                <li><a href="#info">門診時間</a></li>
+                <li><a href="#faq-contact">常見問題</a></li>
+                <li><a href="https://line.me/R/ti/p/%40hido9183" target="_blank" class="nav-cta">💚 LINE 線上預約</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">林口犬貓中西醫整合醫療</span>
+                <h1 class="hero-title">用太陽般的溫暖，<br>守護每隻毛孩子的健康。</h1>
+                <p class="hero-subtitle">太陽動物醫院（Hido）採取「預約優先制」。我們結合嚴謹的西醫診療與溫柔的中獸醫針灸調理，用細心與溫暖溝通，帶給您與毛孩最安心的看診體驗。</p>
+                <div class="hero-actions">
+                    <a href="https://line.me/R/ti/p/%40hido9183" target="_blank" class="btn btn-primary btn-line">加 LINE 快速預約</a>
+                    <a href="tel:02-2606-9183" class="btn btn-secondary">撥打看診專線</a>
+                </div>
+            </div>
+            <div class="hero-image-slot">
+                <img src="images/hero-banner.jpg" alt="太陽動物醫院-林口犬貓中西醫整合醫療" class="web-responsive-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         [升級簡約版: Team Section 獸醫師團隊（支援多位醫師、頁籤切換）]
+         ========================================================================== -->
+    <section id="team" class="team-section">
+        <div class="container">
+            
+            <div class="team-header">
+                <span class="section-tag">Our Team</span>
+                <h2 class="section-title">認識我們的醫療團隊</h2>
+                <p class="team-subtitle-main">點擊下方分類查看醫師陣容。將滑鼠移至照片上，即可閱讀醫師的詳細介紹與專長。</p>
+            </div>
+
+            <!-- 🌟 簡約化關鍵 1：分類頁籤 (Tabs) -->
+            <div class="team-tabs">
+                <button class="tab-btn active" data-tab="tab-directors">院長 / 顧問醫師</button>
+                <button class="tab-btn" data-tab="tab-doctors">主治醫師團隊</button>
+            </div>
+
+            <!-- 🌟 簡約化關鍵 2：頁籤內容區 -->
+            <div class="tab-content-wrapper">
+                
+                <!-- 【第一類：院長/顧問】(預設顯示) -->
+                <div class="tab-panel active" id="tab-directors">
+                    <div class="team-compact-grid">
+                        <!-- 院長範例（後續可自行修改文案與照片名稱） -->
+                        <div class="team-slide-card">
+                            <div class="card-img-wrap">
+                                <img src="images/doctor-director.jpg" alt="院長獸醫師" class="slide-img">
+                                <!-- 懸停時才浮現的詳細學經歷與介紹 -->
+                                <div class="img-overlay-info">
+                                    <h4 class="overlay-title">臨床學經歷</h4>
+                                    <p class="overlay-text">✦ 國立台灣大學獸醫學碩士<br>✦ 前醫學中心專任主治醫師<br>✦ 20年臨床小動物急重症經驗</p>
+                                    <p class="overlay-desc">致力於引進嚴謹的診療制度，將西醫精準醫療與中醫調養結合，為林口地區毛孩築起最安心的健康防線。</p>
+                                </div>
+                            </div>
+                            <div class="card-base-info">
+                                <h3 class="base-name">蔡哲院長 <span class="base-title">院長 / 總監</span></h3>
+                                <p class="base-specialty">專長：小動物心臟專科、骨科與複雜外科手術</p>
+                            </div>
+                        </div>
+                        <!-- 院長 2 (新增的第二位院長) -->
+                        <div class="team-slide-card featured-border">
+                            <div class="card-img-wrap">
+                                <!-- 💡 建議照片：第二位院長的照片，命名為 doctor-director-2.jpg -->
+                                <img src="images/doctor-director-2.jpg" alt="院長 獸醫師" class="slide-img">
+                                <span class="mini-specialty-tag" style="background-color: var(--color-dark);">院長</span>
+                                <div class="img-overlay-info">
+                                    <h4 class="overlay-title">臨床學經歷</h4>
+                                    <p class="overlay-text">✦ 國立中興大學獸醫學博士研修<br>✦ 台灣小動物外科醫學會會員<br>✦ 知名連鎖動物醫院前醫療總監</p>
+                                    <p class="overlay-desc">重視毛孩福祉與醫病雙向溝通，專精於現代化微創手術與高難度軟組織外科，與團隊共同守護每隻家裡的小太陽。</p>
+                                </div>
+                            </div>
+                            <div class="card-base-info">
+                                <h3 class="base-name">邱紹軒 院長 <span class="base-title">院長 / 醫療總監</span></h3>
+                                <p class="base-specialty">專長：微創內視鏡手術、一般軟組織外科、老年犬貓慢性病管理</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 【第二類：主治醫師團隊】(點擊才切換) -->
+                <div class="tab-panel" id="tab-doctors">
+                    <div class="team-compact-grid">
+                        
+                        <!-- 醫師 1：趙晴 -->
+                        <div class="team-slide-card">
+                            <div class="card-img-wrap">
+                                <img src="images/doctor-zhao.jpg" alt="趙晴 獸醫師" class="slide-img">
+                                <div class="img-overlay-info">
+                                    <h4 class="overlay-title">臨床學經歷</h4>
+                                    <p class="overlay-text">✦ 國立中興大學獸醫學系<br>✦ 曾任台北動物之家特約醫師</p>
+                                    <p class="overlay-desc">秉持對動物的無比熱忱，以極大的耐心與細緻的手術技術著稱，深得林口在地飼主的信賴。</p>
+                                </div>
+                            </div>
+                            <div class="card-base-info">
+                                <h3 class="base-name">趙晴 <span class="base-title">主治醫師</span></h3>
+                                <p class="base-specialty">專长：犬貓一般內外科、預防醫學、重症照護</p>
+                            </div>
+                        </div>
+
+                        <!-- 醫師 2：曾詠茹 -->
+                        <div class="team-slide-card">
+                            <div class="card-img-wrap">
+                                <img src="images/doctor-tseng.jpg" alt="曾詠茹 獸醫師" class="slide-img">
+                                <div class="img-overlay-info">
+                                    <h4 class="overlay-title">臨床學經歷</h4>
+                                    <p class="overlay-text">✦ 國立台灣大學獸醫學士<br>✦ 前知名寵物營養品牌特聘講師</p>
+                                    <p class="overlay-desc">擅長從日常飲食、體重管理與內科調理出發，為慢性病毛孩規劃全方位長期的照護方案。</p>
+                                </div>
+                            </div>
+                            <div class="card-base-info">
+                                <h3 class="base-name">曾詠茹 <span class="base-title">主治醫師</span></h3>
+                                <p class="base-specialty">專長：小動物內科、臨床小動物營養學</p>
+                            </div>
+                        </div>
+
+                        <!-- 醫師 3：李佳諭 -->
+                        <div class="team-slide-card featured-border">
+                            <div class="card-img-wrap">
+                                <img src="images/doctor-lee.jpg" alt="李佳諭 獸醫師" class="slide-img">
+                                <span class="mini-specialty-tag">中獸醫專科</span>
+                                <div class="img-overlay-info">
+                                    <h4 class="overlay-title">臨床學經歷</h4>
+                                    <p class="overlay-text">✦ 國立台灣大學獸醫學士<br>✦ 美國中獸醫學院 (Chi University) 研修</p>
+                                    <p class="overlay-desc">專精小動物針灸，特別在毛孩退化性關節炎、骨刺及癱瘓復健方面有顯著成效，提供溫和的整合醫療。</p>
+                                </div>
+                            </div>
+                            <div class="card-base-info">
+                                <h3 class="base-name">李佳諭 <span class="base-title">主治醫師</span></h3>
+                                <p class="base-specialty">專長：犬貓中獸醫、溫和針灸治療、中藥物理調理</p>
+                            </div>
+                        </div>
+
+                        <!-- 醫師 4：張雅綸 -->
+                        <div class="team-slide-card featured-border">
+                            <div class="card-img-wrap">
+                                <img src="images/doctor-chang.jpg" alt="張雅綸 獸醫師" class="slide-img">
+                                <div class="img-overlay-info">
+                                    <h4 class="overlay-title">臨床學經歷</h4>
+                                    <p class="overlay-text">✦ 國立台灣大學獸醫學士<br>✦ 美國中獸醫學院 (Chi University) 研修</p>
+                                    <p class="overlay-desc">專精小動物針灸，特別在毛孩退化性關節炎、骨刺及癱瘓復健方面有顯著成效，提供溫和的整合醫療。</p>
+                                </div>
+                            </div>
+                            <div class="card-base-info">
+                                <h3 class="base-name">張雅綸 <span class="base-title">主治醫師</span></h3>
+                                <p class="base-specialty">專長：犬貓中獸醫、溫和針灸治療、中藥物理調理</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="services-header">
+                <span class="section-tag">Our Services</span>
+                <h2 class="section-title">專業醫療服務，給毛孩最完善的照護</h2>
+                <p class="services-subtitle-main">我們建立嚴謹的診療制度，從日常保健到特色專科，全方位守護家人般的牠。</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-box"><span>🩺</span></div>
+                    <h3 class="service-card-title">一般內科/家醫科</h3>
+                    <p class="service-card-text">包含感冒、腸胃炎、皮膚照護、耳眼疾病等日常疾病診治。我們透過細緻的觸診與問診，找出困擾毛孩的小毛病。</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box"><span>✂️</span></div>
+                    <h3 class="service-card-title">軟組織與外科手術</h3>
+                    <p class="service-card-text">提供絕育手術、傷口縫合、體表腫瘤切除等。配備完整麻醉監控儀器，由專業醫師執刀，嚴格把關手術安全。</p>
+                </div>
+
+                <div class="service-card" >
+                    <div class="service-icon-box"><span>🌱</span></div>
+                    <h3 class="service-card-title">犬貓中獸醫專科門診</h3>
+                    <p class="service-card-text">由美國中獸醫學院研修醫師主持，提供退化性關節炎、骨刺、癱瘓與不良行行的「針灸治療」與「中藥調理」，透過中西醫整合提供長期的溫和健康照護。</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box"><span>📊</span></div>
+                    <h3 class="service-card-title">精準健康檢查</h3>
+                    <p class="service-card-text">防範於未然。針對不同年齡層的犬貓規劃專屬健檢方案，包含血液生化、影像學檢查，提早預防潛在疾病。</p>
+                </div>
+            </div>
+
+            <div class="services-bottom-cta">
+                <p class="cta-notice-text">特色門診（牙科、心臟科、內視鏡手術、中獸醫）採全預約制，歡迎諮詢</p>
+                <a href="https://line.me/R/ti/p/%40hido9183" target="_blank" class="btn btn-primary">了解專科預約 ↗</a>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================================================
+         [新增: Blog Section 衛教部落格專區]
+         ========================================================================== -->
+    <section id="blog" class="blog-section">
+        <div class="container">
+            
+            <!-- 區塊標頭 -->
+            <div class="blog-header">
+                <span class="section-tag">Hido Blog</span>
+                <h2 class="section-title">太陽衛教專欄</h2>
+                <p class="blog-subtitle-main">由專業獸醫師團隊撰寫，分享最正確的犬貓照護知識與中西醫整合醫療觀點。</p>
+            </div>
+
+            <!-- 部落格文章網格 (三欄排版) -->
+            <div class="blog-grid">
+                
+                <!-- 文章卡片 1 (中獸醫特色) -->
+                <article class="blog-card">
+                    <img src="images/blog-acupuncture.jpg" alt="貓咪針灸照護" class="blog-card-img">
+                    <span class="blog-category">中西醫整合</span>
+                    <div class="blog-card-content">
+                        <span class="blog-date">2026-07-01</span>
+                        <h3 class="blog-card-title"><a href="blog/cat-acupuncture.html">當貓咪遇上中獸醫：淺談貓咪針灸的適應症與減壓照護</a></h3>
+                        <p class="blog-card-desc">許多家長常問貓咪也可以針灸嗎？本文由李佳諭醫師為大家解答中獸醫如何透過針灸與中藥，溫和舒緩貓咪的慢性退化性關節炎...</p>
+                        <a href="blog/cat-acupuncture.html" class="blog-more-link">閱讀全文 →</a>
+                    </div>
+                </article>
+
+                <!-- 文章卡片 2 (更新為真實中暑衛教) -->
+                <article class="blog-card">
+                    <div class="blog-img-box">
+                        <!-- 💡 請將粉專中暑第一張主圖命名為 blog-heatstroke.jpg 放入 images/ -->
+                        <img src="images/blog-heatstroke.jpg" alt="毛孩中暑症狀三期快速查核" class="blog-card-img">
+                        <span class="blog-category">專業衛教</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-date">2026-07-04</span>
+                        <!-- 🌟 連結路徑指向 blog/pet-heatstroke.html -->
+                        <h3 class="blog-card-title"><a href="blog/pet-heatstroke.html">你家的毛孩中暑了嗎？獸醫教你從「中暑症狀三期」快速查核與居家急救</a></h3>
+                        <p class="blog-card-desc">夏日高溫來襲，毛孩因為散熱機制與人類不同，極易發生熱衰竭。本文整理了中暑初期、中期、後期的關鍵特徵，以及不可不知的居家急救三步驟...</p>
+                        <a href="blog/pet-heatstroke.html" class="blog-more-link">閱讀全文 →</a>
+                    </div>
+                </article>
+
+                <!-- 文章卡片 3 (毛孩體內外寄生蟲大解密) -->
+                <article class="blog-card">
+                    <div class="blog-img-box">
+                        <img src="images/blog-parasites.jpg" alt="毛孩體內外寄生蟲大解密" class="blog-card-img">
+                        <span class="blog-category">寵物營養/日常衛教</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-date">2026-07-07</span>
+                        <h3 class="blog-card-title"><a href="blog/pet-parasites.html">不出門就不用驅蟲？獸醫大解密：常見犬貓體內外寄生蟲與三大感染地雷</a></h3>
+                        <p class="blog-card-desc">「我們家貓狗都關在室內，真的有需要定期吃驅蟲藥嗎？」這大概是獸醫師最常聽到的問題了。其實，蟲卵與蚊子會透過人類衣服鞋底與紗窗進入室內。本文帶你一次看懂威脅毛孩健康的隱形殺手...</p>
+                        <a href="blog/pet-parasites.html" class="blog-more-link">閱讀全文 →</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- 部落格底部引導 -->
+            <div class="blog-bottom-action">
+                <a href="https://www.instagram.com/hidoanimal" target="_blank" class="btn btn-secondary">
+                    📸 到 Instagram 查看更多即時案例與日常
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <!-- ==========================================================================
+         [Step 4: Info Section 就診與交通資訊區塊]
+         ========================================================================== -->
+    <section id="info" class="info-section">
+       <section id="info" class="info-section">
+        <div class="container">
+            
+            <div class="info-header">
+                <span class="section-tag">Clinic Information</span>
+                <h2 class="section-title">就診與交通資訊</h2>
+                <p class="info-subtitle-main">太陽動物醫院採「預約優先制」，為減少您等候時間，請儘量先來電或線上預約喔～</p>
+            </div>
+
+            <div class="info-grid">
+                
+                <div class="info-card schedule-card">
+                    <div class="schedule-card-header">
+                        <h3 class="info-card-title">📅 門診時間與班表</h3>
+                        <div class="schedule-switch-tabs">
+                            <button class="switch-btn active" data-target="schedule-text-view">固定時段</button>
+                            <button class="switch-btn" data-tab="schedule-img-view" data-target="schedule-img-view">本月醫師班表</button>
+                        </div>
+                    </div>
+
+                    <div id="schedule-text-view" class="schedule-view-panel active">
+                        <div class="table-responsive">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th>門診時段</th>
+                                        <th>週一至週五</th>
+                                        <th>週六、週日</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="time-col"><strong>上午門診</strong></td>
+                                        <td>09:30 - 12:00</td>
+                                        <td rowspan="2" class="weekend-highlight"><strong>09:30 - 17:00</strong><br><small>( 中間無休息時間 )</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="time-col"><strong>下午門診</strong></td>
+                                        <td>13:00 - 17:00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="time-col"><strong>晚上門診</strong></td>
+                                        <td>18:00 - 20:30</td>
+                                        <td class="rest-day">夜間休診</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="schedule-note">* 特色門診（牙科、心臟科、內視鏡手術、中獸醫）採全預約制。<br>* 7/28 因院務會議，下午 13:00 開診。</p>
+                    </div>
+
+                    <div id="schedule-img-view" class="schedule-view-panel">
+                        <div class="real-schedule-img-wrap">
+                            <img src="images/schedule-july.jpg" alt="太陽動物醫院 2026年七月醫師班表" class="real-schedule-img">
+                        </div>
+                        <p class="schedule-note">* 點擊右側 LINE 按鈕，即可指定貼文中的主治醫師進行預約。</p>
+                    </div>
+                </div>
+
+                <div class="info-card contact-info-card">
+                    <h3 class="info-card-title">📍 聯絡資訊與定位</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-icon">🗺️</span>
+                            <div class="contact-text">
+                                <span class="contact-label">醫院地址</span>
+                                <a href="https://maps.google.com/?q=新北市林口區文化三路二段87號1樓" target="_blank" class="contact-link">
+                                    新北市林口區文化三路二段87號1樓 ↗
+                                </a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <div class="contact-text">
+                                <span class="contact-label">諮詢專線</span>
+                                <a href="tel:02-2606-9183" class="contact-link phone-highlight">(02) 2606-9183</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-icon">💬</span>
+                            <div class="contact-text">
+                                <span class="contact-label">官方 LINE ID</span>
+                                <a href="https://line.me/R/ti/p/%40hido9183" target="_blank" class="contact-link">@hido9183</a>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="map-placeholder-slot">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3613.840248473489!2d121.3789069!3d25.0734005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a77afcaaaabf%3A0xb377a0b3f545fc9e!2zMjQ05paw5YyX5biC5p6X5Y-j5Y2A5paH5YyW5_6Lev5LqM6Z6ODfomZ8!5e0!3m2!1szh-TW!2stw!4v1720100000000!5m2!1szh-TW!2stw" 
+                            width="100%" 
+                            height="220" 
+                            style="border:0; border-radius: var(--radius-sm);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div> 
+        </div> 
+    </section>
+    
+    <!-- ==========================================================================
+         [Step 5: FAQ & Contact Section 常見問題與聯絡我們區塊]
+         ========================================================================== -->
+    <section id="faq-contact" class="faq-contact-section">
+        <div class="container faq-contact-grid">
+            
+            <!-- 左側：常見問題 FAQ (使用原生無 JS 手風琴結構) -->
+            <div class="faq-block">
+                <span class="section-tag">FAQ</span>
+                <h2 class="section-title">常見問題</h2>
+                
+                <div class="faq-accordion">
+                    <!-- 問題 1 -->
+                    <details class="faq-item" open>
+                        <summary class="faq-question">門診需要提前預約嗎？還是可以直接現場掛號？</summary>
+                        <div class="faq-answer">
+                            <p>為了維護醫療品質並減少毛孩子在現場等候的焦慮與壓力，太陽動物醫院全面推行「預約優先制」。建議您到院前先來電 02-2606-9183 預約預期看診的時段；若有緊急狀況則請先來電告知，以便醫護團隊提前做好急診準備。</p>
+                        </div>
+                    </details>
+
+                    <!-- 問題 2 -->
+                    <details class="faq-item">
+                        <summary class="faq-question">你們有看犬貓以外的特殊寵物（如兔子、天竺鼠、鳥類）嗎？</summary>
+                        <div class="faq-answer">
+                            <p>太陽動物醫院目前主要專攻「犬、貓」的各式專業醫療。若您的愛寵為特殊寵物，為了毛孩的健康著想，建議前往專門的特寵醫院就診。若有需要，我們也非常樂意為您推薦合適的特寵專科醫院。</p>
+                        </div>
+                    </details>
+
+                    <!-- 問題 3 -->
+                    <details class="faq-item">
+                        <summary class="faq-question">毛孩進行健康檢查或手術前，有需要注意什麼嗎？</summary>
+                        <div class="faq-answer">
+                            <p>若是進行一般的血液檢查或常規手術（如絕育手術），毛孩通常需要「嚴格禁食禁水 8 小時」。但依據不同的健檢項目與毛孩年紀，規定可能略有不同。在您預約時，我們的醫護人員都會主動提供最詳細的行前注意事項說明，請家長不用擔心。</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="contact-form-block">
+                <div class="form-card line-invite-card">
+                    <h3 class="form-title">💚 透過官方 LINE 預約諮詢</h3>
+                    <p class="form-desc">點擊下方按鈕或使用手機掃描行動條碼，即可加入太陽動物醫院官方 LINE 好友，由專人為您的毛孩子安排就診時段。</p>
+                    
+                    <div class="line-qr-wrapper">
+                        <img src="images/line-qr.png" alt="太陽動物醫院 LINE QR Code" class="line-qr-img">
+                    </div>
+                    
+                    <div class="line-action-box">
+                        <a href="https://line.me/R/ti/p/%40hido9183" target="_blank" class="btn btn-primary btn-full btn-line-large">
+                            📱 手機點此直接開啟 LINE 加好友
+                        </a>
+                        <span class="line-id-badge">LINE ID : @hido9183</span>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <!-- ==========================================================================
+         [頁尾 Footer 區塊]
+         ========================================================================== -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2 class="footer-logo-text">太陽動物醫院</h2>
+                <p class="footer-slogan">用太陽般的熱情與溫暖，陪伴每位飼主一起守護毛孩子。</p>
+                <div class="footer-social-icons">
+                    <a href="https://www.facebook.com/profile.php?id=100072265882023" target="_blank" class="social-icon-link" title="Facebook 粉絲專頁">🔵 Facebook</a>
+                    <a href="https://www.instagram.com/hidoanimal" target="_blank" class="social-icon-link" title="Instagram 官方帳號">📸 Instagram</a>
+            </div>
+        </div>
+            <div class="footer-links">
+                <h4 class="footer-title">快速連結</h4>
+                <ul>
+                    <li><a href="#">首頁</a></li>
+                    <li><a href="#about">關於太陽</a></li>
+                    <li><a href="#services">醫療服務</a></li>
+                    <li><a href="#info">就診資訊</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 class="footer-title">聯絡我們</h4>
+                <p>地址：新北市林口區文化三路二段87號</p>
+                <p>電話：02-2606-9183</p>
+                <p>Email：hidoanimal@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 太陽動物醫院 Hido Animal Hospital. All Rights Reserved.</p>
+                <p class="design-credit">Designed with Hido Animal Hospital</p>
+            </div>
+        </div>
+    </footer>
+<!-- 引入我們剛寫好的 JavaScript 互動邏輯 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
